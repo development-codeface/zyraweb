@@ -1,0 +1,2 @@
+<script src="<?php echo e(asset('assets/js/blog.js')); ?>" defer></script>
+<?php /**PATH /home/u389277735/domains/cfdev.in/public_html/kpu/resources/views/frondend/blog/toc-script.blade.php ENDPATH**/ ?>

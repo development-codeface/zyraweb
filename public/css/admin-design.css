@@ -1,0 +1,28 @@
+/* Additive administration styling. Existing blog and CMS builder themes stay scoped. */
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) { border:1px solid #e0eceb; border-radius:22px; box-shadow:0 14px 40px rgba(11,79,91,.06); overflow:hidden; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; padding:26px 30px; border:0; background:linear-gradient(120deg,#0b4f5b,#139b7c); color:#fff; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-header p { margin:0; color:#fff; font-size:23px; font-weight:700; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-header .btn { background:#fff; color:#0b5861; border:1px solid #cfe5e1; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-body { padding:30px; background:#f5faf9; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-body form > .row { margin-bottom:10px; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .form-group { margin-bottom:24px; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) label { color:#173f48; font-size:15px; font-weight:600; margin-bottom:9px; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .form-control { border:1px solid #cfe1e1; border-radius:12px; padding:12px 15px; color:#193f47; background:#fff; height:auto; min-height:46px; font-size:15px; box-shadow:none; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .form-control:focus { border-color:#149780; box-shadow:0 0 0 3px rgba(20,151,128,.12); }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .form-control.is-invalid { border-color:#cc4455; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) h4 { color:#0b5861; font-weight:700; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .btn { border-radius:11px; padding:10px 18px; font-weight:600; font-size:14px; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .btn-success { background:#0e8574; color:#fff; border-color:#0e8574; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .btn-info { background:#e4f3f2; color:#126775; border-color:#cce3e2; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .btn-danger { background:#fff0f1; color:#b43142; border-color:#f3c9ce; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) table { width:100%; border-color:#d6e6e4; background:#fff; font-size:14px; color:#183c43; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) table th { background:#e4f2ee; color:#124b51; font-weight:700; padding:18px 16px; border-color:#d6e6e4; vertical-align:middle; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) table td { padding:16px; border-color:#e0ecea; vertical-align:middle; }
+.admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) .action-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.admin-design [data-image-remove][hidden] { display:none !important; }
+.admin-design .blog-upload [data-image-remove] { display:inline-flex; align-items:center; margin-top:10px; }
+.admin-design .alert-success { border:1px solid #b9e3d4; border-radius:12px; background:#e8f7f0; color:#176249; }
+@media(max-width:767px) {
+    .admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-body { padding:18px; }
+    .admin-design .container-fluid > .card:not(.blog-admin):not(.cms-builder-card) > .card-header { padding:20px; }
+}

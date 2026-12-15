@@ -1,0 +1,12 @@
+.cms-additional-content .cms-additional-description { color: #124e68; font-size: 18px; font-weight: 400; line-height: 1.6; }
+.cms-additional-content .cms-additional-description p,
+.cms-additional-content .cms-additional-description ul,
+.cms-additional-content .cms-additional-description ol { color: inherit; margin-bottom: 40px; }
+.cms-additional-content .cms-additional-description ul,
+.cms-additional-content .cms-additional-description ol { padding-left: 1.4rem; }
+.cms-additional-content .cms-additional-description > :last-child { margin-bottom: 0; }
+.cms-additional-content .cms-additional-description + .sec-title { margin-top: 40px; }
+.cms-additional-content .cms-additional-description a { color: inherit; text-decoration: underline; }
+.cms-additional-faq .faq-img img { width: 100%; height: auto; display: block; }
+.cms-additional-faq .faq-text > :last-child,
+.cms-additional-faq .desc > :last-child { margin-bottom: 0; }

@@ -1,0 +1,193 @@
+.kpu-doctor-profile {
+    background:
+        radial-gradient(circle at 88% 4%, rgba(0, 148, 157, 0.1), transparent 24rem),
+        #f7fbfb;
+    padding: 120px 0 96px;
+}
+
+.kpu-doctor-profile,
+.kpu-doctor-profile * {
+    box-sizing: border-box;
+}
+
+.kpu-doctor-profile__crumb {
+    align-items: center;
+    color: #607d83;
+    display: flex;
+    font-size: 15px;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.kpu-doctor-profile__crumb a {
+    color: #008d95;
+    font-weight: 700;
+}
+
+.kpu-doctor-profile__layout {
+    align-items: start;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: minmax(280px, 0.75fr) minmax(0, 1.75fr);
+}
+
+.kpu-doctor-profile__portrait-card {
+    background: #fff;
+    border: 1px solid #d6ebed;
+    border-radius: 24px;
+    box-shadow: 0 18px 48px rgba(19, 70, 82, 0.08);
+    overflow: hidden;
+}
+
+.kpu-doctor-profile__portrait {
+    aspect-ratio: 0.88;
+    background: #e8f5f6;
+    overflow: hidden;
+}
+
+.kpu-doctor-profile__portrait img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+}
+
+.kpu-doctor-profile__specialty-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px;
+}
+
+.kpu-doctor-profile__specialty-list span {
+    background: #e4f5f4;
+    border-radius: 999px;
+    color: #007b84;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+}
+
+.kpu-doctor-profile__content {
+    background: linear-gradient(132deg, #fff 0%, #f1fbfa 100%);
+    border: 1px solid #d6ebed;
+    border-radius: 24px;
+    box-shadow: 0 18px 48px rgba(19, 70, 82, 0.08);
+    min-height: 100%;
+    padding: clamp(30px, 5vw, 64px);
+}
+
+.kpu-doctor-profile__eyebrow,
+.kpu-doctor-profile__detail-label {
+    color: #0093bd;
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.kpu-doctor-profile__content h1 {
+    color: #223267;
+        font-size: 43px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0;
+    margin: 14px 0 12px;
+}
+
+.kpu-doctor-profile__designation {
+    color: #25377c;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: 0px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.kpu-doctor-profile__rule {
+    background: linear-gradient(90deg, #00949c 0 92px, #d5e5e7 92px 100%);
+    height: 2px;
+    margin: 32px 0;
+}
+
+.kpu-doctor-profile__about h2 {
+        color: #223267;
+    font-size: 24px;
+    letter-spacing: 0px;
+    font-weight: var(--tj-fw-sbold);
+    margin-bottom: 14px;
+}
+
+.kpu-doctor-profile__about p,
+.kpu-doctor-profile__detail-card p,
+.kpu-doctor-profile__detail-card a {
+    margin: 0;
+}
+
+.kpu-doctor-profile__detail-card a {
+    color: #25377c;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.kpu-doctor-profile__details {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 34px;
+}
+
+.kpu-doctor-profile__detail-card {
+    background: #fff;
+    border: 1px solid #d9ebed;
+    border-radius: 14px;
+    min-height: 136px;
+    padding: 23px;
+}
+
+.kpu-doctor-profile__detail-card--wide {
+    grid-column: 1 / -1;
+}
+
+.kpu-doctor-profile__detail-label {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 991px) {
+    .kpu-doctor-profile {
+        padding: 88px 0 70px;
+    }
+
+    .kpu-doctor-profile__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .kpu-doctor-profile__portrait {
+        aspect-ratio: 1.3;
+    }
+}
+
+@media (max-width: 575px) {
+    .kpu-doctor-profile {
+        padding: 72px 0 56px;
+    }
+
+    .kpu-doctor-profile__content {
+        border-radius: 18px;
+        padding: 28px 22px;
+    }
+
+    .kpu-doctor-profile__portrait-card {
+        border-radius: 18px;
+    }
+
+    .kpu-doctor-profile__details {
+        grid-template-columns: 1fr;
+    }
+
+    .kpu-doctor-profile__detail-card--wide {
+        grid-column: auto;
+    }
+}

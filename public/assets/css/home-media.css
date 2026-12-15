@@ -1,0 +1,8 @@
+#home-media .home-media-tabs { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:40px; }
+#home-media .home-media-tabs button { padding:16px 38px; border:0; border-radius:50px; background:#d9e7e8; color:#102f3b; font:inherit; font-weight:500; transition:background .2s,color .2s; }
+#home-media .home-media-tabs button.active { background:#008f97; color:#fff; }
+#home-media .home-media-tabs button:focus-visible { outline:3px solid #233669; outline-offset:4px; }
+#home-media [hidden] { display:none !important; }
+#home-media .home-media-content-group + .home-media-content-group { margin-top:48px; }
+#home-media .home-media-video video { display:block; width:100%; aspect-ratio:16/9; background:#102c33; border-radius:10px; object-fit:contain; }
+@media(max-width:575px) { #home-media .home-media-tabs { gap:8px; } #home-media .home-media-tabs button { padding:12px 22px; } }

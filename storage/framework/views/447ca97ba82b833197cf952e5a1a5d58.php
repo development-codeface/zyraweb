@@ -1,0 +1,2 @@
+<?php echo $__env->make('admin.blog.partials.assets', ['richText' => true], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php /**PATH /home/u389277735/domains/cfdev.in/public_html/kpu/resources/views/admin/blog/partials/editor-script.blade.php ENDPATH**/ ?>

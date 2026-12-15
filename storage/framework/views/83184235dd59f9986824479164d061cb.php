@@ -1,0 +1,2 @@
+<link rel="stylesheet" href="<?php echo e(asset('assets/css/blog.css')); ?>">
+<?php /**PATH /home/u389277735/domains/cfdev.in/public_html/kpu/resources/views/frondend/blog/styles.blade.php ENDPATH**/ ?>

@@ -1,0 +1,15 @@
+.blood-groups .client-logo.blood-status-1 { background-color: #effcf3; }
+.blood-groups .client-logo.blood-status-1 p { color: #249c54; }
+.blood-groups .client-logo.blood-status-2 { background-color: #fffbea; }
+.blood-groups .client-logo.blood-status-2 p { color: #b87500; }
+.blood-groups .client-logo.blood-status-3,
+.blood-groups .client-logo.blood-status-0 { background-color: #fff1f2; }
+.blood-groups .client-logo.blood-status-3 p,
+.blood-groups .client-logo.blood-status-0 p { color: #cf243c; }
+
+.countup-item.donate-blo {
+    background-image: url('../images/icons/blood-drops.svg');
+    background-repeat: no-repeat;
+    background-position: right 16px bottom 16px;
+    background-size: min(24%, 128px) auto;
+}
