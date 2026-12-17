@@ -264,7 +264,7 @@ class InternationalController extends Controller
             'sub_title' => 'required',
             'medical' => 'nullable|array',
             'medical.*.heading' => 'required',
-            'medical.*.description' => 'required',
+            'medical.*.description' => 'nullable|string',
             'medical.*.texts.*.text' => 'required',
             'medical.*.icon' => 'nullable|string',
         ]);
@@ -284,7 +284,7 @@ class InternationalController extends Controller
             $medicalData = [
                 'inter_medical_trips_id' => $main->id,
                 'heading' => $medicalItem['heading'],
-                'description' => $medicalItem['description'],
+                'description' => $medicalItem['description'] ?? '',
                 'icon' => $medicalItem['icon'] ?? null,
             ];
 

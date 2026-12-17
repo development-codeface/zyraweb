@@ -593,7 +593,7 @@
                                 <div id="contents-wrapper">
 
                                     @php
-                                        $oldHeadings = old('text');
+                                        $oldHeadings = old('text', old('active_tab') === 'medicalSection' ? [] : null);
                                         $oldIds = old('sub_contents_id');
                                         $dbContents =
                                             isset($section) && $section->subContents
@@ -626,7 +626,7 @@
                                                 </button>
                                             </div>
                                         @endforeach
-                                    @elseif(isset($content) && $dbContents->count())
+                                    @elseif($dbContents->count())
                                         @foreach ($dbContents as $sub)
                                             <div class="feature-row border p-3 mb-3">
                                                 <input type="hidden" name="sub_contents_id[]"
@@ -643,7 +643,7 @@
                                                 </button>
                                             </div>
                                         @endforeach
-                                    @else
+                                    @elseif(!isset($section))
                                         <div class="feature-row border p-3 mb-3">
                                             <input type="hidden" name="sub_contents_id[]" value="">
 
@@ -726,14 +726,16 @@
                                     @php
                                         $medicalData = old(
                                             'medical',
-                                            isset($medical) ? $medical->contents->toArray() : [[]],
+                                            old('active_tab') === 'medicalTripSection'
+                                                ? []
+                                                : (isset($medical) ? $medical->contents->toArray() : [[]]),
                                         );
                                     @endphp
 
                                     @foreach ($medicalData as $index => $item)
                                         <div class="medical-trip-row border p-3 mb-3">
                                             <input type="hidden" name="medical[{{ $index }}][content_id]"
-                                                value="{{ $item['id'] ?? '' }}">
+                                                value="{{ $item['content_id'] ?? $item['id'] ?? '' }}">
 
                                             <div class="form-group mt-2">
                                                 <label>SVG Icon</label>
@@ -770,17 +772,15 @@
 
                                                 <div class="international-extra-text-wrapper">
                                                     @php
-                                                        $texts = old(
-                                                            "medical.$index.texts",
-                                                            $item['subcontents'] ?? [['id' => '', 'text' => '']],
-                                                        );
+                                                        $texts = $item['texts'] ?? $item['subcontents']
+                                                            ?? (old('active_tab') === 'medicalTripSection' ? [] : [['id' => '', 'text' => '']]);
                                                     @endphp
 
                                                     @foreach ($texts as $tIndex => $textItem)
                                                         <div class="input-group mb-2">
                                                             <input type="hidden"
                                                                 name="medical[{{ $index }}][texts][{{ $tIndex }}][sub_content_id]"
-                                                                value="{{ $textItem['id'] ?? '' }}">
+                                                                value="{{ $textItem['sub_content_id'] ?? $textItem['id'] ?? '' }}">
 
                                                             <input type="text"
                                                                 name="medical[{{ $index }}][texts][{{ $tIndex }}][text]"
@@ -1036,6 +1036,7 @@
 
             let html = `
     <div class="feature-row border p-3 mb-3">
+        <input type="hidden" name="sub_contents_id[]" value="">
         <div class="form-group">
             <label>Text</label>
             <input type="text" name="text[]" class="form-control">
@@ -1051,7 +1052,9 @@
         });
 
         document.addEventListener("DOMContentLoaded", function() {
-            let medicalIndex = document.querySelectorAll('#international-medical-wrapper .medical-trip-row').length;
+            const medicalIndexes = Array.from(document.querySelectorAll('#international-medical-wrapper input[name$="[content_id]"]'))
+                .map(input => Number(input.name.match(/medical\[(\d+)\]/)[1]));
+            let medicalIndex = medicalIndexes.length ? Math.max(...medicalIndexes) + 1 : 0;
             const addInternationalMedicalRowButton = document.getElementById("addInternationalMedicalRow");
 
             if (!addInternationalMedicalRowButton) {
@@ -1109,7 +1112,9 @@
                     let wrapper = row.querySelector(".international-extra-text-wrapper");
                     let indexMatch = row.querySelector('input[name*="[content_id]"]').name.match(/medical\[(\d+)\]/);
                     let index = indexMatch ? indexMatch[1] : 0;
-                    let textIndex = wrapper.querySelectorAll(".input-group").length;
+                    const textIndexes = Array.from(wrapper.querySelectorAll('input[name$="[sub_content_id]"]'))
+                        .map(input => Number(input.name.match(/\[texts\]\[(\d+)\]/)[1]));
+                    let textIndex = textIndexes.length ? Math.max(...textIndexes) + 1 : 0;
 
                     wrapper.insertAdjacentHTML("beforeend", `
                 <div class="input-group mb-2">
