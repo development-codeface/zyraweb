@@ -53,7 +53,7 @@ class TestingController extends Controller
     public function store(Request $request)
     {
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'              => 'required|string|max:255',
             'button_text'        => 'required|string|max:255',
             'description' => 'required|string',
@@ -95,7 +95,7 @@ class TestingController extends Controller
 
     public function heroStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -142,7 +142,7 @@ class TestingController extends Controller
 
     public function tabsStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'tabs' => 'required|array|min:1',
             'tabs.*.id' => 'nullable|integer',
@@ -177,7 +177,7 @@ class TestingController extends Controller
 
     public function packagesStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'section_title' => 'required|string|max:255',
             'packages' => 'required|array|min:1',
@@ -248,7 +248,7 @@ class TestingController extends Controller
 
     public function quickBookingStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'eyebrow' => 'required|string|max:255',
             'title' => 'required|string|max:255',
@@ -288,7 +288,7 @@ class TestingController extends Controller
 
     public function countupStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'countup_id' => 'nullable|array',
             'countup_id.*' => 'nullable|integer',
@@ -325,7 +325,7 @@ class TestingController extends Controller
 
     public function contentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'content_description' => 'required|string|max:255',
 
@@ -387,13 +387,13 @@ class TestingController extends Controller
             if ($subId) {
                 TestingSubService::where('id', $subId)->update([
                     'heading'     => $heading,
-                    'description' => $request->sub_description[$index],
+                    'description' => $request->sub_description[$index] ?? null,
                 ]);
             } else {
                 TestingSubService::create([
                     'testing_services_id'    => $content->id,
                     'heading'                => $heading,
-                    'description'            => $request->sub_description[$index],
+                    'description'            => $request->sub_description[$index] ?? null,
                 ]);
             }
         }

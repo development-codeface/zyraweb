@@ -132,7 +132,7 @@
 
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="required"
+                                                    <label
                                                         for="button_text">{{ trans('cruds.icu.fields.button_text') }}</label>
                                                     <input
                                                         class="form-control {{ $errors->has('button_text') ? 'is-invalid' : '' }}"
@@ -151,7 +151,7 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="form-group">
-                                                    <label class="required"
+                                                    <label
                                                         for="description">{{ trans('cruds.icu.fields.description') }}</label>
                                                     <textarea class="form-control {{ $errors->has('description') ? 'is-invalid' : '' }}" name="description"
                                                         id="description" rows="3">{{ old('description', $banner->description ?? '') }}</textarea>
@@ -167,7 +167,7 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="form-group">
-                                                    <label class="required">Image</label>
+                                                    <label>Image</label>
                                                     <div class="image-box"
                                                         onclick="document.getElementById('image').click();">
                                                         @if (isset($banner) && $banner->image)
@@ -206,7 +206,7 @@
                             id="countupSection" role="tabpanel">
                             <div class="row mt-4">
                                 <div class="col-md-12">
-                                    @include('admin.partials.countup-section', ['formAction' => route('admin.icu.store')])
+                                    @include('admin.partials.countup-section', ['formAction' => route('admin.icu.store'), 'countupOptional' => true])
                                 </div>
                             </div>
                         </div>
@@ -433,7 +433,7 @@
                                                     </div>
 
                                                     <div class="form-group mt-2">
-                                                        <label class="required">Tab Content</label>
+                                                        <label>Tab Content</label>
                                                         <textarea name="tabs[{{ $index }}][content]" rows="8"
                                                             class="form-control icu-tab-editor @error("tabs.$index.content") is-invalid @enderror">{{ $tab['content'] ?? '' }}</textarea>
                                                         @error("tabs.$index.content")
@@ -483,7 +483,7 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="required" for="accreditation_description">Description</label>
+                                                    <label for="accreditation_description">Description</label>
                                                     <textarea name="description" id="accreditation_description" rows="3"
                                                         class="form-control @error('description') is-invalid @enderror"
                                                         placeholder="Enter accreditation description">{{ old('description', $accreditation->description ?? '') }}</textarea>
@@ -525,7 +525,7 @@
                                                     <div class="row">
                                                         <div class="col-md-6">
                                                             <div class="form-group">
-                                                                <label class="required">Icon</label>
+                                                                <label>Icon</label>
                                                                 <div class="image-box image-trigger">
                                                                     @if (!empty($item['icon']))
                                                                         <img src="{{ asset($item['icon']) }}" class="image-preview" style="display:block;">
@@ -555,7 +555,7 @@
                                                             </div>
 
                                                             <div class="form-group mt-2">
-                                                                <label class="required">Card Color</label>
+                                                                <label>Card Color</label>
                                                                 <select name="items[{{ $index }}][card_theme]"
                                                                     class="form-control @error("items.$index.card_theme") is-invalid @enderror">
                                                                     <option value="teal-card" {{ ($item['card_theme'] ?? '') === 'teal-card' ? 'selected' : '' }}>Teal</option>
@@ -569,7 +569,7 @@
                                                     </div>
 
                                                     <div class="form-group mt-2">
-                                                        <label class="required">Description</label>
+                                                        <label>Description</label>
                                                         <textarea name="items[{{ $index }}][description]" rows="3"
                                                             class="form-control @error("items.$index.description") is-invalid @enderror"
                                                             placeholder="Enter card description">{{ $item['description'] ?? '' }}</textarea>
@@ -771,12 +771,12 @@
                     <input type="hidden" name="countup_id[]" value="">
 
                     <div class="form-group">
-                        <label class="required">Value</label>
+                        <label>Value</label>
                         <input type="text" name="countup_value[]" class="form-control" placeholder="Examples: 93, 20M, 8.5X, 100+">
                     </div>
 
                     <div class="form-group mt-2">
-                        <label class="required">Label</label>
+                        <label>Label</label>
                         <input type="text" name="countup_label[]" class="form-control" placeholder="Projects Completed.">
                     </div>
 
@@ -823,7 +823,7 @@
                                 <input type="text" name="tabs[${index}][bed_count]" class="form-control" placeholder="Example: 30 BEDS">
                             </div>
                             <div class="form-group mt-2">
-                                <label class="required">Tab Content</label>
+                                <label>Tab Content</label>
                                 <textarea name="tabs[${index}][content]" rows="8" class="form-control icu-tab-editor"></textarea>
                             </div>
                             <button type="button" class="btn btn-danger btn-sm mt-2 remove-icu-tab">Remove</button>
@@ -852,7 +852,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label class="required">Icon</label>
+                                        <label>Icon</label>
                                         <div class="image-box image-trigger">
                                             <div class="triangle-placeholder"></div>
                                             <img class="image-preview" style="display:none;">
@@ -866,7 +866,7 @@
                                         <input type="text" name="items[${index}][title]" class="form-control" placeholder="Enter card title">
                                     </div>
                                     <div class="form-group mt-2">
-                                        <label class="required">Card Color</label>
+                                        <label>Card Color</label>
                                         <select name="items[${index}][card_theme]" class="form-control">
                                             <option value="teal-card">Teal</option>
                                             <option value="navy-card">Navy</option>
@@ -875,7 +875,7 @@
                                 </div>
                             </div>
                             <div class="form-group mt-2">
-                                <label class="required">Description</label>
+                                <label>Description</label>
                                 <textarea name="items[${index}][description]" rows="3" class="form-control" placeholder="Enter card description"></textarea>
                             </div>
                             <button type="button" class="btn btn-danger btn-sm mt-2 remove-accreditation-row">Remove</button>

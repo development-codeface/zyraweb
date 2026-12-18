@@ -39,7 +39,7 @@ class CareerController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'required',
@@ -85,7 +85,7 @@ class CareerController extends Controller
     {
         $titles = $request->input('mid_title', []);
         $rowCount = is_array($titles) ? count($titles) : 0;
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'section_subtitle' => 'required|string|max:255',
             'section_title' => 'required|string|max:255',
@@ -132,9 +132,9 @@ class CareerController extends Controller
                     'work_mode'   => $request->work_mode[$index] ?? null,
                     'experience' => $request->experience[$index] ?? null,
                     'urgent_label' => $request->urgent_label[$index] ?? null,
-                    'description' => $request->job_description[$index],
-                    'button_text' => $request->job_button_text[$index],
-                    'button_link' => $request->job_button_link[$index],
+                    'description' => $request->job_description[$index] ?? null,
+                    'button_text' => $request->job_button_text[$index] ?? null,
+                    'button_link' => $request->job_button_link[$index] ?? null,
                 ];
 
                 if ($contentId) {

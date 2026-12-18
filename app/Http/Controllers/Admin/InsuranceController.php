@@ -38,7 +38,7 @@ class InsuranceController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'required',
@@ -81,10 +81,12 @@ class InsuranceController extends Controller
 
     public function ContentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
             'icon.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'images' => 'nullable|array',
+            'images.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'content_descriptions.*' => 'required|string',
         ]);
 

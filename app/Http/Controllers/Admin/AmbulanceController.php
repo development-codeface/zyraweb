@@ -39,7 +39,7 @@ class AmbulanceController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'required',
@@ -82,7 +82,7 @@ class AmbulanceController extends Controller
 
     public function storeContent(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
 
             'title'           => 'required|string|max:255',
             'description'     => 'required',

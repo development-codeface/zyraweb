@@ -17,7 +17,7 @@ class HomeMediaController extends Controller
     public function tabs(Request $request, int $page)
     {
         $page = pages::findOrFail($page);
-        $data = $request->validate([
+        $data = \App\Support\CmsValidation::validate($request, [
             'tabs' => 'nullable|array',
             'tabs.*' => 'array',
             'tabs.*.id' => ['nullable', 'integer', 'distinct', Rule::exists('home_media_tabs', 'id')->where('pages_id', $page->id)],
@@ -42,7 +42,7 @@ class HomeMediaController extends Controller
         $request = $this->prepareSections($request);
         $tabIds = HomeMediaTab::where('pages_id', $page->id)->pluck('id');
         $sectionIds = HomeMediaSection::whereIn('home_media_tab_id', $tabIds)->pluck('id');
-        $data = $request->validate([
+        $data = \App\Support\CmsValidation::validate($request, [
             'sections' => 'nullable|array',
             'sections.*' => 'array',
             'sections.*.id' => ['nullable', 'integer', 'distinct', Rule::in($sectionIds)],
@@ -80,11 +80,8 @@ class HomeMediaController extends Controller
                 if ($row['type'] === 'blog' && empty($item['blog_id'])) {
                     throw ValidationException::withMessages(["$prefix.blog_id" => 'Please select a blog.']);
                 }
-                if ($row['type'] === 'news' && (empty($item['title']) || empty($item['url']))) {
-                    throw ValidationException::withMessages(["$prefix.url" => 'News needs a title and a link.']);
-                }
-                if ($row['type'] === 'video' && !$request->hasFile("$prefix.video") && (!$saved?->video || !empty($item['remove_video']))) {
-                    throw ValidationException::withMessages(["$prefix.video" => 'Please upload a video or remove this row.']);
+                if ($row['type'] === 'news' && empty($item['title'])) {
+                    throw ValidationException::withMessages(["$prefix.title" => 'Enter a news title.']);
                 }
             }
         }
@@ -150,7 +147,7 @@ class HomeMediaController extends Controller
 
     private function prepareSections(Request $request): Request
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'sections' => 'nullable|array',
             'sections.*' => 'array',
             'sections.*.type' => 'required|in:blog,video,news',

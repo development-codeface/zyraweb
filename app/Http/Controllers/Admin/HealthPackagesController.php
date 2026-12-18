@@ -40,7 +40,7 @@ class HealthPackagesController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'required',
@@ -83,7 +83,7 @@ class HealthPackagesController extends Controller
 
     public function ContentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'content_title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
         ]);
@@ -110,7 +110,7 @@ class HealthPackagesController extends Controller
     public function blogStore(Request $request)
     {
         // dd($request->all());
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'category_id.*'        => 'required',
             'blog_title.*'         => 'required|string|max:255',
             'sub_titles.*'     => 'required|string|max:255',
@@ -121,16 +121,6 @@ class HealthPackagesController extends Controller
             'button_url.*'    => 'nullable|string|max:2048',
             'image.*'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
-
-        foreach ($request->input('blog_title', []) as $key => $title) {
-            $blogId = $request->input('blog_id.' . $key);
-
-            if (! $blogId && ! $request->hasFile('image.' . $key)) {
-                return back()
-                    ->withErrors(['image.' . $key => 'An image is required for a new package card.'])
-                    ->withInput();
-            }
-        }
 
         $savedIds = [];
 
@@ -171,8 +161,8 @@ class HealthPackagesController extends Controller
             $blog->category_id = $request->category_id[$key];
             $blog->title       = $request->blog_title[$key];
             $blog->sub_title   = $request->sub_titles[$key];
-            $blog->name        = $request->name[$key];
-            $blog->designation = $request->designation[$key];
+            $blog->name        = $request->name[$key] ?? null;
+            $blog->designation = $request->designation[$key] ?? null;
             $blog->amount      = $request->amount[$key] ?? null;
             $blog->button_text = $request->button_text[$key] ?? null;
             $blog->button_url  = $request->button_url[$key] ?? null;

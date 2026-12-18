@@ -54,7 +54,7 @@
                         <div class="choose-box right-swipe">
                             <div class="choose-content">
                                 <div class="choose-image">
-                                    <img src="{{ $content->icon }}" alt="">
+                                    @if (!empty($content->icon))<img src="{{ $content->icon }}" alt="">@endif
                                     {{-- <i class="{{ $content->icon }}"></i> --}}
                                 </div>
                                 <p class="desc">{{ $content->description }}</p>

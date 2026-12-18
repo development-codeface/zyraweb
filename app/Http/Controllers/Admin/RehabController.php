@@ -43,7 +43,7 @@ class RehabController extends Controller
     public function store(Request $request)
     {
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'              => 'required|string|max:255',
             'button_text'        => 'required|string|max:255',
             'description' => 'required|string',
@@ -88,7 +88,7 @@ class RehabController extends Controller
 
     public function tabsStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'section_title' => 'required|string|max:255',
             'section_description' => 'required|string',
@@ -133,7 +133,7 @@ class RehabController extends Controller
 
     public function operationStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',

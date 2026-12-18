@@ -39,7 +39,7 @@
                     <div class="col-xl-4 col-md-6">
                         <div class="blog-item wow fadeInUp" data-wow-delay=".4s">
                             <div class="blog-thumb">
-                                <a href="{{ $blog->linkedin_url }}"><img src="{{ asset($blog->image) }}" alt=""></a>
+                                <a href="{{ $blog->linkedin_url }}">@if (!empty($blog->image))<img src="{{ asset($blog->image) }}" alt="">@endif</a>
                                 <div class="directors-intro">
                                     <span class="dir-categories">
                                         <h3 class="direct-name">{{ $blog->heading }}</h3>
@@ -186,7 +186,7 @@
                                         <div class="project-item">
 
                                             <div class="project-img">
-                                                <img src="{{ asset($value->image) }}" alt="">
+                                                @if (!empty($value->image))<img src="{{ asset($value->image) }}" alt="">@endif
 
                                                 <div class="project-content">
                                                     <span class="categories"><a

@@ -26,7 +26,7 @@ class PagesController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'seo_title' => 'nullable|string|max:255',
             'seo_description' => 'nullable|string',
@@ -64,7 +64,7 @@ class PagesController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'seo_title' => 'nullable|string|max:255',
             'seo_description' => 'nullable|string',
@@ -120,7 +120,7 @@ class PagesController extends Controller
 
     public function updateSeo(Request $request, $id)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'seo_title' => 'nullable|string|max:255',
             'seo_description' => 'nullable|string',
             'seo_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',

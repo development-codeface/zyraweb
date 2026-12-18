@@ -63,8 +63,8 @@
                 </div>
                 <div class="col-md-6 col-lg-4">
                     <div class="h5-strategy-item h5-strategy-item-3 wow fadeInUp" data-wow-delay=".5s">
-                        <img class="strategy-card-bg" src="{{ asset($blog->image) }}"
-                            alt="">
+                        @if (!empty($blog->image))<img class="strategy-card-bg" src="{{ asset($blog->image) }}"
+                            alt="">@endif
                         
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                <div class="col-xl-6 col-lg-6 order-lg-1 order-2 who-about-imge">
                     <div class="about-img-area style-2 wow fadeInLeft" data-wow-delay=".3s">
                         <div class="about-img overflow-hidden">
-                            <img src="{{ $content->logo_image }}" alt="">
+                            @if (!empty($content->logo_image))<img src="{{ $content->logo_image }}" alt="">@endif
                         </div>
 
                     </div>
@@ -316,7 +316,7 @@
                                     </div>
 
                                     <div class="service-img">
-                                        <img src="{{ asset($item->image) }}" alt="">
+                                        @if (!empty($item->image))<img src="{{ asset($item->image) }}" alt="">@endif
                                     </div>
 
                                 </div>

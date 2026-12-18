@@ -98,12 +98,12 @@
                                     </div>
 
                                     <div class="service-img">
-                                        <img src="{{ asset($item->image) }}" alt="">
+                                        @if (!empty($item->image))<img src="{{ asset($item->image) }}" alt="">@endif
                                     </div>
                                 @else
                                     <!-- RIGHT CONTENT -->
                                     <div class="service-img">
-                                        <img src="{{ asset($item->image) }}" alt="">
+                                        @if (!empty($item->image))<img src="{{ asset($item->image) }}" alt="">@endif
                                     </div>
 
                                     <div class="service-content-area">
@@ -178,8 +178,8 @@
                                     <div class="swiper-slide">
                                         <div class="project-item">
                                             <div class="project-img">
-                                                <img src="{{ asset($value->image) }}"
-                                                    alt="">
+                                                @if (!empty($value->image))<img src="{{ asset($value->image) }}"
+                                                    alt="">@endif
 
                                                 <div class="project-content">
                                                     <span class="categories">

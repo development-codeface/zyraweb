@@ -44,7 +44,7 @@ class VisionController extends Controller
     public function store(Request $request)
     {
         // Validation
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
@@ -86,7 +86,7 @@ class VisionController extends Controller
 
     public function SectionStore(Request $request)
     {
-        $pageId = $request->validate(['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
+        $pageId = \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
         $rules = [
             'section_descriptions' => 'sometimes|array',
             'section_descriptions.*' => 'required|string',
@@ -95,16 +95,16 @@ class VisionController extends Controller
             'section_id' => 'sometimes|array',
             'section_id.*' => ['nullable', 'integer', 'distinct', Rule::exists('vision_sections', 'id')->where('pages_id', $pageId)],
         ];
-        $request->validate($rules);
-        foreach (array_keys($request->input('section_descriptions', [])) as $key) {
+        \App\Support\CmsValidation::validate($request, $rules);
+        foreach (array_keys($request->input('section_headings', [])) as $key) {
             $rules["section_icons.$key"] = 'required|string';
             $rules["section_headings.$key"] = 'required|string';
         }
-        $request->validate($rules);
+        \App\Support\CmsValidation::validate($request, $rules);
 
         DB::transaction(function () use ($request, $pageId) {
             $savedIds = [];
-            foreach (array_keys($request->input('section_descriptions', [])) as $order => $key) {
+            foreach (array_keys($request->input('section_headings', [])) as $order => $key) {
                 $section = $request->filled("section_id.$key")
                     ? VisionSection::where('pages_id', $pageId)->findOrFail($request->input("section_id.$key"))
                     : new VisionSection(['pages_id' => $pageId]);
@@ -122,7 +122,7 @@ class VisionController extends Controller
 
     public function contentSection(Request $request)
     {
-        $pageId = $request->validate(['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
+        $pageId = \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
         $content = VisionContent::where('pages_id', $pageId)->first();
         $rules = [
             'title' => 'required|string',
@@ -135,19 +135,19 @@ class VisionController extends Controller
             'images' => 'nullable|array',
             'images.*' => 'nullable|image|mimes:jpg,jpeg,png,webp',
         ];
-        $request->validate($rules);
-        foreach (array_keys($request->input('content_descriptions', [])) as $key) {
+        \App\Support\CmsValidation::validate($request, $rules);
+        foreach (array_keys($request->input('content_titles', [])) as $key) {
             $rules["content_titles.$key"] = 'required|string|max:255';
             $rules["images.$key"] = empty($request->input("sub_content_id.$key"))
                 ? 'required|image|mimes:jpg,jpeg,png,webp'
                 : 'nullable|image|mimes:jpg,jpeg,png,webp';
         }
-        $request->validate($rules);
+        \App\Support\CmsValidation::validate($request, $rules);
 
         DB::transaction(function () use ($request, $pageId) {
             $content = VisionContent::updateOrCreate(['pages_id' => $pageId], $request->only('title', 'sub_title'));
             $savedIds = [];
-            foreach (array_keys($request->input('content_descriptions', [])) as $order => $key) {
+            foreach (array_keys($request->input('content_titles', [])) as $order => $key) {
                 $row = $request->filled("sub_content_id.$key")
                     ? $content->subContent()->findOrFail($request->input("sub_content_id.$key"))
                     : $content->subContent()->make();
@@ -167,7 +167,7 @@ class VisionController extends Controller
 
     public function projectStore(Request $request)
     {
-        $pageId = $request->validate(['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
+        $pageId = \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
         $section = VisionProjectSection::where('pages_id', $pageId)->first();
         $rules = [
             'project_title' => 'required|string|max:255',
@@ -188,14 +188,14 @@ class VisionController extends Controller
             'project_image' => 'nullable|array',
             'project_image.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
-        $request->validate($rules);
+        \App\Support\CmsValidation::validate($request, $rules);
         foreach (array_keys($request->input('project_heading', [])) as $key) {
             $rules["project_button_text.$key"] = 'required|string|max:255';
             $rules["project_image.$key"] = empty($request->input("project_id.$key"))
                 ? 'required|image|mimes:jpg,jpeg,png,webp|max:2048'
                 : 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048';
         }
-        $request->validate($rules);
+        \App\Support\CmsValidation::validate($request, $rules);
         DB::transaction(function () use ($request, $pageId) {
             $section = VisionProjectSection::updateOrCreate(['pages_id' => $pageId], [
                 'title' => $request->project_title, 'sub_title' => $request->project_sub_title,

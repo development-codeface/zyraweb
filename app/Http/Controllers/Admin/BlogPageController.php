@@ -21,10 +21,10 @@ class BlogPageController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate(['pages_id' => 'required|integer']);
+        \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer']);
         $page = pages::whereIn('slug', ['blog', 'blogs'])->findOrFail($request->pages_id);
         $banner = BlogBanner::where('pages_id', $page->id)->first();
-        $data = $request->validate([
+        $data = \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'image' => [$banner?->image ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],

@@ -50,7 +50,7 @@ class InternationalController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'              => 'required|string|max:255',
             'button_text'        => 'required|string|max:255',
             'banner_description' => 'required|string',
@@ -94,7 +94,7 @@ class InternationalController extends Controller
     public function contentStore(Request $request)
     {
         // dd($request->all());
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'content_description' => 'required|string|max:255',
             'opinion_button_text' => 'required|string|max:255',
@@ -180,7 +180,7 @@ class InternationalController extends Controller
                 // UPDATE EXISTING
                 InterSubService::where('id', $subId)->update([
                     'heading'     => $heading,
-                    'description' => $request->sub_description[$index],
+                    'description' => $request->sub_description[$index] ?? null,
                 ]);
                 $submittedIds[] = $subId;
             } else {
@@ -188,7 +188,7 @@ class InternationalController extends Controller
                 $subContent = InterSubService::create([
                     'inter_services_id'    => $content->id,
                     'heading'                => $heading,
-                    'description'            => $request->sub_description[$index],
+                    'description'            => $request->sub_description[$index] ?? null,
                 ]);
                 $submittedIds[] = $subContent->id;
             }
@@ -204,7 +204,7 @@ class InternationalController extends Controller
     public function SectionStore(Request $request)
     {
         // ✅ Validation
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
             'text.*' => 'required|string|max:255',
@@ -259,7 +259,7 @@ class InternationalController extends Controller
 
     public function medicalStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required',
             'sub_title' => 'required',
             'medical' => 'nullable|array',
@@ -332,7 +332,7 @@ class InternationalController extends Controller
 
     public function tabsStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'tabs' => 'required|array|min:1',
             'tabs.*.id' => 'nullable|integer',
@@ -369,7 +369,7 @@ class InternationalController extends Controller
 
     public function supportStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'background_image' => $request->support_id

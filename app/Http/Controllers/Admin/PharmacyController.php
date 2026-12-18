@@ -60,7 +60,7 @@ class PharmacyController extends Controller
     public function store(Request $request)
     {
         //
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id'    => 'required',
             'title'       => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
@@ -104,7 +104,7 @@ class PharmacyController extends Controller
 
     public function servicesStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -151,7 +151,7 @@ class PharmacyController extends Controller
 
     public function chooseStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'benefits_title' => 'required|string|max:255',
             'locations_title' => 'required|string|max:255',
@@ -229,7 +229,7 @@ class PharmacyController extends Controller
 
     public function pharmacyStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'             => 'required|string|max:255',
             'sub_title'         => 'required|string|max:255',
             'description'       => 'required',
@@ -263,15 +263,15 @@ class PharmacyController extends Controller
 
         $submittedIds = [];
 
-        if ($request->icon) {
+        if ($request->heading) {
 
-            foreach ($request->icon as $index => $icon) {
+            foreach ($request->heading as $index => $heading) {
 
                 $subId = $request->sub_id[$index] ?? null;
 
                 $data = [
                     'pharmacy_contents_id' => $content->id,
-                    'icon'                 => $icon,
+                    'icon'                 => $request->icon[$index] ?? null,
                     'heading'              => $request->heading[$index] ?? null,
                     'description'          => $request->sub_description[$index] ?? null,
                 ];
@@ -306,7 +306,7 @@ class PharmacyController extends Controller
     public function pharmacyPlanStore(Request $request)
     {
         // dd($request->all());
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
 
             // text section
             'basic_plan.*'    => 'required|string|max:255',

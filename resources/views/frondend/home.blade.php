@@ -243,7 +243,7 @@ $teamDoctors = collect($teamSection?->items ?? [])
                     <div class="swiper-slide">
                         <div class="service-item style-6 kpu-doctor-card">
                             <div class="service-image">
-                                <img src="{{ $data->image }}" alt="{{ $data->name }}" />
+                                @if (!empty($data->image))<img src="{{ $data->image }}" alt="{{ $data->name }}" />@endif
                             </div>
                             <div class="service-content">
 
@@ -310,7 +310,7 @@ $teamDoctors = collect($teamSection?->items ?? [])
                             @foreach ($slider as $item)
                             <div class="swiper-slide">
                                 <div class="testimonial-item">
-                                    <img src="{{ asset($item->image) }}" alt="slider-image" />
+                                    @if (!empty($item->image))<img src="{{ asset($item->image) }}" alt="slider-image" />@endif
                                 </div>
                             </div>
                             @endforeach

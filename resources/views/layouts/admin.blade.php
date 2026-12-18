@@ -382,6 +382,9 @@
         });
     </script>
     @yield('scripts')
+    @if (\App\Support\CmsValidation::isBuilder(request()))
+        @include('admin.partials.cms-form-fields')
+    @endif
 </body>
 
 </html>

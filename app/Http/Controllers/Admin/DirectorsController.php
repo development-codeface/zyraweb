@@ -43,7 +43,7 @@ class DirectorsController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'image'              => $request->banner_id
@@ -84,9 +84,9 @@ class DirectorsController extends Controller
 
     public function blogStore(Request $request)
     {
-        $pageId = $request->validate(['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
+        $pageId = \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
         $directorContent = DirectorContent::where('pages_id', $pageId)->first();
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'heading' => 'sometimes|array',
@@ -104,7 +104,7 @@ class DirectorsController extends Controller
         ]);
 
         foreach ($request->input('heading', []) as $key => $heading) {
-            $request->validate([
+            \App\Support\CmsValidation::validate($request, [
                 "designation.$key" => 'required|string|max:255',
                 "text.$key" => 'required|string|max:255',
                 "blog_image.$key" => empty($request->input("blog_id.$key"))
@@ -138,7 +138,7 @@ class DirectorsController extends Controller
 
     public function planStore(Request $request)
     {
-        $data = $request->validate([
+        $data = \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'plan_title' => 'required|string|max:255',
             'left_title' => 'required|string|max:255',
@@ -158,9 +158,9 @@ class DirectorsController extends Controller
 
     public function projectStore(Request $request)
     {
-        $pageId = $request->validate(['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
+        $pageId = \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer|exists:pages,id'])['pages_id'];
         $section = DirectorProjectSection::where('pages_id', $pageId)->first();
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'project_title' => 'required|string|max:255',
             'project_sub_title' => 'required|string',
             'project_heading' => 'sometimes|array',
@@ -172,7 +172,7 @@ class DirectorsController extends Controller
             'project_image.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
         foreach (array_keys($request->input('project_heading', [])) as $key) {
-            $request->validate([
+            \App\Support\CmsValidation::validate($request, [
                 "project_button_text.$key" => 'required|string|max:255',
                 "project_image.$key" => empty($request->input("project_id.$key"))
                     ? 'required|image|mimes:jpg,jpeg,png,webp|max:2048'

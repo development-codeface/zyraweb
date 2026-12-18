@@ -42,7 +42,7 @@
                         <div class="col-lg-4 col-md-6">
                             <article class="leadership-card wow fadeInUp" data-wow-delay=".4s">
                                 <div class="leadership-photo">
-                                    <img src="{{ asset($leader->image) }}" alt="{{ $leader->name }}" loading="lazy">
+                                    @if (!empty($leader->image))<img src="{{ asset($leader->image) }}" alt="{{ $leader->name }}" loading="lazy">@endif
                                 </div>
                                 <div class="leadership-card-content">
                                     <h3 class="leadership-name">{{ $leader->name }}</h3>

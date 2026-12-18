@@ -39,7 +39,7 @@ class QualityController extends Controller
 
     public function storeBanner(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'banner_badge_text' => 'required|string|max:255',
             'banner_title' => 'required|string|max:255',
@@ -65,7 +65,7 @@ class QualityController extends Controller
 
     public function storeAbout(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'about_badge_text' => 'required|string|max:255',
             'about_title' => 'required|string|max:255',
@@ -129,7 +129,7 @@ class QualityController extends Controller
 
     public function storeMission(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'mission_title' => 'required|string|max:255',
             'mission_description' => 'required|string',
@@ -175,7 +175,7 @@ class QualityController extends Controller
 
     public function storeFeatures(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'feature_badge_text' => 'required|string|max:255',
             'feature_title' => 'required|string|max:255',
@@ -193,24 +193,6 @@ class QualityController extends Controller
         $section = $request->feature_section_id
             ? QualityFeatureSection::findOrFail($request->feature_section_id)
             : new QualityFeatureSection();
-
-        foreach ($request->feature_titles as $index => $title) {
-            if ($request->hasFile('feature_images.' . $index)) {
-                continue;
-            }
-
-            $itemId = $request->feature_item_ids[$index] ?? null;
-            $hasStoredImage = $itemId && $section->exists && QualityFeature::where('quality_feature_section_id', $section->id)
-                ->where('id', $itemId)
-                ->whereNotNull('image')
-                ->exists();
-
-            if (!$hasStoredImage) {
-                return back()
-                    ->withErrors(['feature_images.' . $index => 'An accreditation image is required.'])
-                    ->withInput();
-            }
-        }
 
         $section->pages_id = $request->pages_id;
         $section->badge_text = $request->feature_badge_text;
@@ -256,7 +238,7 @@ class QualityController extends Controller
 
     public function storeStats(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'stats_badge_text' => 'required|string|max:255',
             'stats_title' => 'required|string|max:255',
@@ -307,7 +289,7 @@ class QualityController extends Controller
 
     public function storeFaq(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'faq_badge_text' => 'required|string|max:255',
             'faq_title' => 'required|string|max:255',

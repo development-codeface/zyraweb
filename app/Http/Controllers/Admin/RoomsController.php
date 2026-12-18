@@ -39,7 +39,7 @@ class RoomsController extends Controller
     public function store(Request $request)
     {
         // ✅ Validation
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'required|string',
@@ -88,7 +88,7 @@ class RoomsController extends Controller
 
     public function roomStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'section_title' => 'required|string|max:255',
             'section_sub_title' => 'required|string|max:255',

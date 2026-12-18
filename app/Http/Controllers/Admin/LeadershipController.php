@@ -28,7 +28,7 @@ class LeadershipController extends Controller
     {
         $pageId = $this->pageId($request);
         $banner = LeadershipBanner::where('pages_id', $pageId)->first();
-        $data = $request->validate([
+        $data = \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -67,13 +67,13 @@ class LeadershipController extends Controller
             }],
             'leaders.*.image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
-        $request->validate($rules);
+        \App\Support\CmsValidation::validate($request, $rules);
         foreach ($request->input('leaders', []) as $key => $leader) {
             if (empty($leader['id'])) {
                 $rules["leaders.$key.image"] = 'required|image|mimes:jpg,jpeg,png,webp|max:2048';
             }
         }
-        $request->validate($rules);
+        \App\Support\CmsValidation::validate($request, $rules);
 
         DB::transaction(function () use ($request, $pageId) {
             $section = LeadershipSection::updateOrCreate(['pages_id' => $pageId], [
@@ -103,7 +103,7 @@ class LeadershipController extends Controller
 
     private function pageId(Request $request): int
     {
-        $data = $request->validate(['pages_id' => 'required|integer|exists:pages,id']);
+        $data = \App\Support\CmsValidation::validate($request, ['pages_id' => 'required|integer|exists:pages,id']);
         return pages::where('slug', 'leadership')->findOrFail($data['pages_id'])->id;
     }
 

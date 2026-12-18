@@ -99,7 +99,7 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="required" for="button_text">{{ trans('cruds.spaciality.fields.button_text') }}</label>
+                                                    <label for="button_text">{{ trans('cruds.spaciality.fields.button_text') }}</label>
                                                     <input class="form-control {{ $errors->has('button_text') ? 'is-invalid' : '' }}"
                                                         type="text" name="button_text" id="button_text"
                                                         value="{{ old('button_text', $banner->button_text ?? '') }}"
@@ -113,7 +113,7 @@
                                         </div>
 
                                         <div class="form-group">
-                                            <label class="required" for="banner_description">{{ trans('cruds.spaciality.fields.description') }}</label>
+                                            <label for="banner_description">{{ trans('cruds.spaciality.fields.description') }}</label>
                                             <textarea class="form-control {{ $errors->has('banner_description') ? 'is-invalid' : '' }}"
                                                 name="banner_description" id="banner_description" rows="2">{{ old('banner_description', $banner->description ?? '') }}</textarea>
                                             @if ($errors->has('banner_description'))
@@ -122,7 +122,7 @@
                                         </div>
 
                                         <div class="form-group">
-                                            <label class="required">Image</label>
+                                            <label>Image</label>
                                             <div class="image-box" onclick="document.getElementById('image').click();">
                                                 @if (isset($banner) && $banner->image)
                                                     <img src="{{ asset($banner->image) }}" id="imagePreview" style="width:100%; display:block;">
@@ -200,7 +200,7 @@
                                             </div>
 
                                             <div class="form-group mt-2">
-                                                <label class="required">Tab Content</label>
+                                                <label>Tab Content</label>
                                                 <textarea name="tabs[{{ $index }}][content]" rows="8"
                                                     class="form-control medical-turism-tab-editor @error("tabs.$index.content") is-invalid @enderror">{{ $tab['content'] ?? '' }}</textarea>
                                                 @error("tabs.$index.content")
@@ -280,7 +280,7 @@
                                         <div class="feature-row border p-3 mb-3">
                                             <input type="hidden" name="sub_content_id[]" value="{{ $row['id'] ?? '' }}">
                                             <div class="form-group">
-                                                <label class="required">SVG Icon</label>
+                                                <label>SVG Icon</label>
                                                 <textarea name="icon[]" rows="5"
                                                     class="form-control @error("icon.$index") is-invalid @enderror"
                                                     placeholder="Paste SVG code">{{ $row['icon'] ?? '' }}</textarea>
@@ -297,7 +297,7 @@
                                                 @enderror
                                             </div>
                                             <div class="form-group mt-2">
-                                                <label class="required">Description</label>
+                                                <label>Description</label>
                                                 <textarea name="description[]" rows="3"
                                                     class="form-control @error("description.$index") is-invalid @enderror">{{ $row['description'] ?? '' }}</textarea>
                                                 @error("description.$index")
@@ -380,7 +380,7 @@
                                             </div>
 
                                             <div class="form-group mt-2">
-                                                <label class="required">Description</label>
+                                                <label>Description</label>
                                                 <textarea name="medical[{{ $index }}][description]"
                                                     class="form-control @error("medical.$index.description") is-invalid @enderror">{{ old("medical.$index.description", $item['description'] ?? '') }}</textarea>
                                                 @error("medical.$index.description")
@@ -447,7 +447,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="required">Description</label>
+                                    <label>Description</label>
                                     <textarea name="description" rows="3"
                                         class="form-control {{ $errors->has('description') ? 'is-invalid' : '' }}">{{ old('description', $support->description ?? '') }}</textarea>
                                     @if ($errors->has('description'))
@@ -456,7 +456,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="required">Background Image</label>
+                                    <label>Background Image</label>
                                     <div class="image-box" onclick="document.getElementById('supportBackgroundImage').click();">
                                         @if (!empty($support->background_image))
                                             <img src="{{ asset($support->background_image) }}" id="supportBackgroundImagePreview"
@@ -477,7 +477,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="required">Call Number</label>
+                                            <label>Call Number</label>
                                             <input type="text" name="call_number"
                                                 class="form-control {{ $errors->has('call_number') ? 'is-invalid' : '' }}"
                                                 value="{{ old('call_number', $support->call_number ?? '') }}"
@@ -489,7 +489,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="required">WhatsApp Number</label>
+                                            <label>WhatsApp Number</label>
                                             <input type="text" name="whatsapp_number"
                                                 class="form-control {{ $errors->has('whatsapp_number') ? 'is-invalid' : '' }}"
                                                 value="{{ old('whatsapp_number', $support->whatsapp_number ?? '') }}"
@@ -504,7 +504,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="required">Call Button Text</label>
+                                            <label>Call Button Text</label>
                                             <input type="text" name="call_button_text"
                                                 class="form-control {{ $errors->has('call_button_text') ? 'is-invalid' : '' }}"
                                                 value="{{ old('call_button_text', $support->call_button_text ?? '') }}"
@@ -516,7 +516,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="required">WhatsApp Button Text</label>
+                                            <label>WhatsApp Button Text</label>
                                             <input type="text" name="whatsapp_button_text"
                                                 class="form-control {{ $errors->has('whatsapp_button_text') ? 'is-invalid' : '' }}"
                                                 value="{{ old('whatsapp_button_text', $support->whatsapp_button_text ?? '') }}"
@@ -628,7 +628,7 @@
                                 <input type="text" name="tabs[${index}][bed_count]" class="form-control" placeholder="Example: 30 BEDS">
                             </div>
                             <div class="form-group mt-2">
-                                <label class="required">Tab Content</label>
+                                <label>Tab Content</label>
                                 <textarea name="tabs[${index}][content]" rows="8" class="form-control medical-turism-tab-editor"></textarea>
                             </div>
                             <button type="button" class="btn btn-danger btn-sm mt-2 remove-medical-turism-tab">Remove</button>
@@ -646,7 +646,7 @@
                         <div class="feature-row border p-3 mb-3">
                             <input type="hidden" name="sub_content_id[]" value="">
                             <div class="form-group">
-                                <label class="required">SVG Icon</label>
+                                <label>SVG Icon</label>
                                 <textarea name="icon[]" rows="5" class="form-control" placeholder="Paste SVG code"></textarea>
                             </div>
                             <div class="form-group mt-2">
@@ -654,7 +654,7 @@
                                 <input type="text" name="heading[]" class="form-control">
                             </div>
                             <div class="form-group mt-2">
-                                <label class="required">Description</label>
+                                <label>Description</label>
                                 <textarea name="description[]" rows="3" class="form-control"></textarea>
                             </div>
                             <button type="button" class="btn btn-danger btn-sm mt-2 remove-content-row">Remove</button>
@@ -686,7 +686,7 @@
                                 <input type="text" name="medical[${index}][heading]" class="form-control">
                             </div>
                             <div class="form-group mt-2">
-                                <label class="required">Description</label>
+                                <label>Description</label>
                                 <textarea name="medical[${index}][description]" class="form-control"></textarea>
                             </div>
                             <div class="form-group mt-3">

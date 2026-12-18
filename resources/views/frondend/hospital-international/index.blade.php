@@ -88,7 +88,7 @@
 
                     <!-- Left Image -->
                     <div class="kpu-international-image">
-                        <img src="{{ asset($content->image) }}" alt="{{ $content->title }}" loading="lazy">
+                        @if (!empty($content->image))<img src="{{ asset($content->image) }}" alt="{{ $content->title }}" loading="lazy">@endif
 
                         <!-- Decorative Teal Square -->
                         @if ($content->decoration_svg)
@@ -312,7 +312,7 @@
                                         @if (str_contains($content->icon, '<svg'))
                                             {!! $content->icon !!}
                                         @else
-                                            <img src="{{ asset($content->icon) }}" alt="" style="display:block; width:100%; height:100%;">
+                                            @if (!empty($content->icon))<img src="{{ asset($content->icon) }}" alt="" style="display:block; width:100%; height:100%;">@endif
                                         @endif
                                     @endif
                                 </div>

@@ -60,7 +60,7 @@ class HomeController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'appointment_button_text' => 'nullable|string|max:255',
@@ -109,7 +109,7 @@ class HomeController extends Controller
 
     public function contentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'content_btn_text' => 'required|string|max:255',
             'content_heading' => 'required|string|max:255',
             'content_sub_heading' => 'required',
@@ -205,7 +205,7 @@ class HomeController extends Controller
 
     public function sectionStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'section_heading' => 'required|string|max:255',
             'section_sub_heading' => 'required|string|max:255',
             'section_title' => 'required|string|max:255',
@@ -322,8 +322,8 @@ class HomeController extends Controller
             }
 
             $subSection->sections_id = $section->id;
-            $subSection->name = $request->name[$key];
-            $subSection->description = $request->section_description[$key];
+            $subSection->name = $request->name[$key] ?? null;
+            $subSection->description = $request->section_description[$key] ?? null;
             $subSection->image = $imagePath;
             $subSection->save();
 
@@ -350,7 +350,7 @@ class HomeController extends Controller
 
     public function storeFeatureSection(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'feature_title' => 'required|string|max:255',
             'feature_sub_title' => 'required|string|max:255',
             'feature_icon' => 'nullable|array',
@@ -404,12 +404,6 @@ class HomeController extends Controller
                 $iconPath = $this->uploadFeatureIcon($uploadedIcon, $key);
             }
 
-            if (!$iconPath) {
-                return back()
-                    ->withErrors(['feature_icon.' . $key => 'The icon image field is required.'])
-                    ->withInput();
-            }
-
             $featureContent->feature_id = $feature->id;
             $featureContent->icon = $iconPath;
             $featureContent->name = $name;
@@ -437,7 +431,7 @@ class HomeController extends Controller
 
     public function storeTeamSection(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'team_title' => 'required|string|max:255',
             'team_sub_title' => 'required|string',
             'team_button_text' => 'nullable|string|max:255',

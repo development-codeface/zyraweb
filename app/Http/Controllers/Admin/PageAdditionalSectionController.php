@@ -18,7 +18,7 @@ class PageAdditionalSectionController extends Controller
         abort_unless(in_array($kind, ['commitment', 'faq'], true), 404);
         $page = pages::findOrFail($page);
 
-        $data = $request->validate([
+        $data = \App\Support\CmsValidation::validate($request, [
             'badge' => 'nullable|string|max:255',
             'section_title' => 'nullable|string|max:255',
             'section_description' => 'nullable|string|max:50000',
@@ -39,9 +39,9 @@ class PageAdditionalSectionController extends Controller
             if (!$hasTitle && !$hasDescription) {
                 continue;
             }
-            if (!$hasTitle || !$hasDescription) {
+            if (!$hasTitle) {
                 throw ValidationException::withMessages([
-                    'items.' . $index . '.' . ($hasTitle ? 'description' : 'title') => 'Enter both a title and description, or remove this row.',
+                    'items.' . $index . '.title' => 'Enter a title, or remove this row.',
                 ]);
             }
             $items[] = compact('title', 'description');

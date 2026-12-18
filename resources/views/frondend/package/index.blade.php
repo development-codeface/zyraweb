@@ -50,7 +50,7 @@
                         <div class="col-xl-4 col-md-6 cat-{{ $item->category_id }}">
                             <div class="blog-item kpu-hp-card wow fadeInUp" data-wow-delay=".4s">
                                 <div class="blog-thumb">
-                                    <a href="blog-details.html"><img src="{{ asset($item->image) }}" alt="" /></a>
+                                    <a href="blog-details.html">@if (!empty($item->image))<img src="{{ asset($item->image) }}" alt="" />@endif</a>
                                 </div>
                                 <div class="blog-content">
                                     <h2 class="title">{{ $item->title }}</h2>

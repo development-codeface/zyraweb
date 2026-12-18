@@ -61,7 +61,7 @@ class SpacialityController extends Controller
     {
         $departmentId = $this->resolveDepartmentId($request);
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'title' => 'required|string|max:255',
             'banner_description' => 'required|string',
@@ -113,7 +113,7 @@ class SpacialityController extends Controller
     {
         $departmentId = $this->resolveDepartmentId($request);
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
@@ -170,13 +170,13 @@ class SpacialityController extends Controller
             if ($subId) {
                 SpacialitySubContent::where('id', $subId)->update([
                     'heading' => $heading,
-                    'description' => $request->description[$index],
+                    'description' => $request->description[$index] ?? null,
                 ]);
             } else {
                 SpacialitySubContent::create([
                     'spaciality_contents_id' => $content->id,
                     'heading' => $heading,
-                    'description' => $request->description[$index],
+                    'description' => $request->description[$index] ?? null,
                 ]);
             }
         }
@@ -187,7 +187,7 @@ class SpacialityController extends Controller
     public function productStore(Request $request)
     {
         $departmentId = $this->resolveDepartmentId($request);
-        $validated = $request->validate([
+        $validated = \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'product_title' => 'required|string|max:255',
             'product_intro' => 'required|string',
@@ -218,7 +218,7 @@ class SpacialityController extends Controller
     public function blogStore(Request $request)
     {
         $departmentId = $this->resolveDepartmentId($request);
-        $validated = $request->validate([
+        $validated = \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'blog_section_title' => 'required|string|max:255',
             'selected_blog_ids' => 'nullable|array',
@@ -244,7 +244,7 @@ class SpacialityController extends Controller
     {
         $departmentId = $this->resolveDepartmentId($request);
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'feature_title' => 'required|string|max:255',
             'feature_sub_title' => 'required|string',
@@ -283,12 +283,6 @@ class SpacialityController extends Controller
 
             $iconPath = trim((string) ($featureIcons[$key] ?? ''));
 
-            if (!$iconPath) {
-                return back()
-                    ->withErrors(['feature_icon.' . $key => 'The icon class field is required.'])
-                    ->withInput();
-            }
-
             $featureContent->spaciality_feature_id = $feature->id;
             $featureContent->icon = $iconPath;
             $featureContent->name = $name;
@@ -316,7 +310,7 @@ class SpacialityController extends Controller
     {
         $departmentId = $this->resolveDepartmentId($request);
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'team_title' => 'required|string|max:255',
             'team_sub_title' => 'required|string|max:255',
@@ -340,7 +334,7 @@ class SpacialityController extends Controller
     {
         $departmentId = $this->resolveDepartmentId($request);
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'department_id' => 'required|integer|exists:departments,id',
             'client_title' => 'required|string|max:255',
             'client_section_id' => 'nullable|integer',
@@ -353,12 +347,6 @@ class SpacialityController extends Controller
         ]);
 
         $clientRows = $this->prepareClientSectionRows($request);
-
-        if ($clientRows->isEmpty()) {
-            return back()
-                ->withErrors(['client_images.0' => 'Add at least one logo image.'])
-                ->withInput();
-        }
 
         DB::transaction(function () use ($request, $departmentId, $clientRows) {
             $section = null;

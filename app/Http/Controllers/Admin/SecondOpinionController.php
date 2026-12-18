@@ -44,7 +44,7 @@ class SecondOpinionController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'banner_description' => 'required',
@@ -87,7 +87,7 @@ class SecondOpinionController extends Controller
 
     public function contentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'section_subtitle' => 'required|string|max:255',
             'section_heading' => 'required|string|max:255',
             'section_description' => 'required|string',
@@ -139,7 +139,7 @@ class SecondOpinionController extends Controller
     {
         $headings = $request->input('benefit_heading', []);
         $rowCount = is_array($headings) ? count($headings) : 0;
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'benefit_section_heading' => 'required|string|max:255',
             'benefit_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -175,7 +175,7 @@ class SecondOpinionController extends Controller
                     ? $section->benefits()->findOrFail($benefitId)
                     : new OpinionBenefit(['opinion_benefit_section_id' => $section->id]);
                 $benefit->fill([
-                    'heading' => $heading, 'description' => $request->benefit_description[$index],
+                    'heading' => $heading, 'description' => $request->benefit_description[$index] ?? null,
                     'sort_order' => $index,
                 ])->save();
                 $submittedIds[] = $benefit->id;
@@ -188,7 +188,7 @@ class SecondOpinionController extends Controller
 
     public function requestSectionStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'request_subtitle' => 'required|string|max:255',
             'request_heading' => 'required|string|max:255',

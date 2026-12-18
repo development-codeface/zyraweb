@@ -34,14 +34,12 @@ class MedicalTurism extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
-            'button_text' => 'required|string|max:255',
-            'banner_description' => 'required|string',
-            'image' => $request->banner_id
-                ? 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
-                : 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'button_text' => 'nullable|string|max:255',
+            'banner_description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $banner = $request->filled('banner_id')
@@ -72,13 +70,13 @@ class MedicalTurism extends Controller
 
     public function tabsStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'tabs' => 'required|array|min:1',
             'tabs.*.id' => 'nullable|integer',
             'tabs.*.heading' => 'required|string|max:255',
             'tabs.*.bed_count' => 'nullable|string|max:255',
-            'tabs.*.content' => 'required|string',
+            'tabs.*.content' => 'nullable|string',
         ]);
 
         $submittedIds = [];
@@ -92,7 +90,7 @@ class MedicalTurism extends Controller
                 'pages_id' => $request->pages_id,
                 'heading' => $tabData['heading'],
                 'bed_count' => $tabData['bed_count'] ?? null,
-                'content' => $tabData['content'],
+                'content' => $tabData['content'] ?? '',
                 'sort_order' => $index + 1,
             ]);
             $tab->save();
@@ -109,16 +107,16 @@ class MedicalTurism extends Controller
 
     public function contentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
-            'icon' => 'required|array|min:1',
-            'icon.*' => 'required|string',
+            'icon' => 'nullable|array',
+            'icon.*' => 'nullable|string',
             'heading' => 'required|array|min:1',
             'heading.*' => 'required|string|max:255',
-            'description' => 'required|array|min:1',
-            'description.*' => 'required|string',
+            'description' => 'nullable|array',
+            'description.*' => 'nullable|string',
         ]);
 
         $content = $request->filled('content_id')
@@ -142,9 +140,9 @@ class MedicalTurism extends Controller
 
             $subContent->fill([
                 'turism_contents_id' => $content->id,
-                'icon' => $request->icon[$index],
+                'icon' => $request->icon[$index] ?? null,
                 'heading' => $heading,
-                'description' => $request->description[$index],
+                'description' => $request->description[$index] ?? null,
             ]);
             $subContent->save();
 
@@ -160,7 +158,7 @@ class MedicalTurism extends Controller
 
     public function medicalStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
@@ -168,10 +166,10 @@ class MedicalTurism extends Controller
             'medical.*.content_id' => 'nullable|integer',
             'medical.*.icon' => 'nullable|string',
             'medical.*.heading' => 'required|string|max:255',
-            'medical.*.description' => 'required|string',
+            'medical.*.description' => 'nullable|string',
             'medical.*.texts' => 'nullable|array',
             'medical.*.texts.*.sub_content_id' => 'nullable|integer',
-            'medical.*.texts.*.text' => 'required|string|max:255',
+            'medical.*.texts.*.text' => 'nullable|string|max:255',
         ]);
 
         $medicalTrip = $request->filled('medical_id')
@@ -197,7 +195,7 @@ class MedicalTurism extends Controller
                 'medical_trips_id' => $medicalTrip->id,
                 'icon' => $medicalItem['icon'] ?? null,
                 'heading' => $medicalItem['heading'],
-                'description' => $medicalItem['description'],
+                'description' => $medicalItem['description'] ?? null,
             ]);
             $medicalContent->save();
 
@@ -205,6 +203,10 @@ class MedicalTurism extends Controller
             $submittedTextIds = [];
 
             foreach ($medicalItem['texts'] ?? [] as $textItem) {
+                if (blank($textItem['text'] ?? null)) {
+                    continue;
+                }
+
                 $subContent = !empty($textItem['sub_content_id'])
                     ? MedicalTripSubContent::where('medical_trip_contents_id', $medicalContent->id)
                         ->findOrFail($textItem['sub_content_id'])
@@ -242,17 +244,15 @@ class MedicalTurism extends Controller
 
     public function supportStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'background_image' => $request->support_id
-                ? 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
-                : 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'call_number' => 'required|string|max:255',
-            'whatsapp_number' => 'required|string|max:255',
-            'call_button_text' => 'required|string|max:255',
-            'whatsapp_button_text' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'background_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'call_number' => 'nullable|string|max:255',
+            'whatsapp_number' => 'nullable|string|max:255',
+            'call_button_text' => 'nullable|string|max:255',
+            'whatsapp_button_text' => 'nullable|string|max:255',
         ]);
 
         $support = $request->filled('support_id')

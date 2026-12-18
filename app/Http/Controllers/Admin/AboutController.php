@@ -51,7 +51,7 @@ class AboutController extends Controller
      */
     public function bannerStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'image' => $request->banner_id
@@ -93,7 +93,7 @@ class AboutController extends Controller
 
     public function blogStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'heading' => 'required|string|max:255',
             'Blog_title' => 'required|string|max:255',
             'sub_heading' => 'required|string|max:255',
@@ -163,7 +163,7 @@ class AboutController extends Controller
     public function contentStore(Request $request)
     {
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'content_heading' => 'required|string|max:255',
             'content_description' => 'required',
             'logo_image'              => $request->content_id
@@ -209,7 +209,7 @@ class AboutController extends Controller
 
     public function featureStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'feature_title'     => 'required|string|max:255',
             'feature_sub_title' => 'required|string|max:255',
 
@@ -236,7 +236,7 @@ class AboutController extends Controller
 
         $savedContentIds = [];
 
-        foreach ($request->feature_icon as $key => $icon) {
+        foreach ($request->name as $key => $name) {
 
             $contentId = $request->content_id[$key] ?? null;
 
@@ -244,9 +244,9 @@ class AboutController extends Controller
                 ['id' => $contentId],
                 [
                     'about_feature_id' => $feature->id,
-                    'icon'             => $icon,
-                    'name'             => $request->name[$key],
-                    'description'      => $request->feature_description[$key],
+                    'icon'             => $request->feature_icon[$key] ?? null,
+                    'name'             => $request->name[$key] ?? null,
+                    'description'      => $request->feature_description[$key] ?? null,
                 ]
             );
 
@@ -266,7 +266,7 @@ class AboutController extends Controller
 
     public function subContentStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'     => 'required|string|max:255',
             'content_sub_title' => 'required|string|max:255',
             'description' => 'required'
@@ -288,7 +288,7 @@ class AboutController extends Controller
 
     public function midContent(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'icon.*' => 'required|string|max:255',
             'sub_title.*' => 'required|string|max:255',
@@ -345,7 +345,7 @@ class AboutController extends Controller
 
             $sub->icon = $icon;
             $sub->title = $request->sub_title[$index];
-            $sub->description = $request->description[$index];
+            $sub->description = $request->description[$index] ?? null;
             $sub->image = $imagePath;
             $sub->about_mid_content_id = $mid->id;
             $sub->save();
@@ -367,7 +367,7 @@ class AboutController extends Controller
 
     public function sectionStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'heading' => 'required|string|max:255',
             'title' => 'required|string|max:255',
             'section_icon.*' => 'required|string|max:255',
@@ -404,7 +404,7 @@ class AboutController extends Controller
                         $sub->update([
                             'icon' => $icon,
                             'title' => $request->section_sub_title[$key],
-                            'description' => $request->section_description[$key],
+                            'description' => $request->section_description[$key] ?? null,
                         ]);
 
                         $submittedIds[] = $subId;
@@ -416,7 +416,7 @@ class AboutController extends Controller
                         'about_section_id' => $section->id,
                         'icon' => $icon,
                         'title' => $request->section_sub_title[$key],
-                        'description' => $request->section_description[$key],
+                        'description' => $request->section_description[$key] ?? null,
                     ]);
 
                     $submittedIds[] = $new->id;

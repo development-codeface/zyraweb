@@ -60,13 +60,11 @@ class IcuController extends Controller
 
     private function storeBannerSection(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
-            'button_text' => 'required|string|max:255',
-            'description' => 'required',
-            'image' => $request->banner_id
-                ? 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
-                : 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'button_text' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if ($request->banner_id) {
@@ -104,19 +102,31 @@ class IcuController extends Controller
 
     private function storeCountupSection(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'countup_id' => 'nullable|array',
             'countup_id.*' => 'nullable|integer',
-            'countup_value' => 'required|array|min:1',
-            'countup_value.*' => 'required|string|max:255',
-            'countup_label' => 'required|array|min:1',
-            'countup_label.*' => 'required|string|max:255',
+            'countup_value' => 'nullable|array',
+            'countup_value.*' => 'nullable|string|max:255',
+            'countup_label' => 'nullable|array',
+            'countup_label.*' => 'nullable|string|max:255',
         ]);
 
         $submittedIds = [];
 
-        foreach ($request->countup_value as $index => $value) {
+        $countupIndexes = array_unique(array_merge(
+            array_keys($request->countup_value ?? []),
+            array_keys($request->countup_label ?? []),
+        ));
+
+        foreach ($countupIndexes as $index) {
+            $value = $request->countup_value[$index] ?? '';
+            $label = $request->countup_label[$index] ?? '';
+
+            if (blank($value) && blank($label)) {
+                continue;
+            }
+
             $countupId = $request->countup_id[$index] ?? null;
             $countup = $countupId
                 ? IcuCountup::where('pages_id', $request->pages_id)->findOrFail($countupId)
@@ -124,7 +134,7 @@ class IcuController extends Controller
 
             $countup->pages_id = $request->pages_id;
             $countup->value = $value;
-            $countup->label = $request->countup_label[$index] ?? '';
+            $countup->label = $label;
             $countup->sort_order = $index + 1;
             $countup->save();
 
@@ -140,13 +150,13 @@ class IcuController extends Controller
 
     public function tabsStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'tabs' => 'required|array|min:1',
             'tabs.*.id' => 'nullable|integer',
             'tabs.*.heading' => 'required|string|max:255',
             'tabs.*.bed_count' => 'nullable|string|max:255',
-            'tabs.*.content' => 'required|string',
+            'tabs.*.content' => 'nullable|string',
         ]);
 
         $submittedIds = [];
@@ -160,7 +170,7 @@ class IcuController extends Controller
                 'pages_id' => $request->pages_id,
                 'heading' => $tabData['heading'],
                 'bed_count' => $tabData['bed_count'] ?? null,
-                'content' => $tabData['content'],
+                'content' => $tabData['content'] ?? '',
                 'sort_order' => $index + 1,
             ]);
             $tab->save();
@@ -177,15 +187,15 @@ class IcuController extends Controller
 
     public function accreditationsStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'pages_id' => 'required|integer|exists:pages,id',
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'items' => 'required|array|min:1',
             'items.*.id' => 'nullable|integer',
             'items.*.title' => 'required|string|max:255',
-            'items.*.description' => 'required|string',
-            'items.*.card_theme' => 'required|in:teal-card,navy-card',
+            'items.*.description' => 'nullable|string',
+            'items.*.card_theme' => 'nullable|in:teal-card,navy-card',
             'items.*.icon' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
@@ -193,7 +203,7 @@ class IcuController extends Controller
             ['pages_id' => $request->pages_id],
             [
                 'title' => $request->title,
-                'description' => $request->description,
+                'description' => $request->description ?? '',
             ],
         );
 
@@ -212,18 +222,12 @@ class IcuController extends Controller
                 $iconPath = $this->uploadAccreditationIcon($uploadedIcon);
             }
 
-            if (!$iconPath) {
-                return back()
-                    ->withErrors(["items.$index.icon" => 'The icon image field is required.'])
-                    ->withInput();
-            }
-
             $item->fill([
                 'icu_accreditation_id' => $accreditation->id,
-                'icon' => $iconPath,
+                'icon' => $iconPath ?? '',
                 'title' => $itemData['title'],
-                'description' => $itemData['description'],
-                'card_theme' => $itemData['card_theme'],
+                'description' => $itemData['description'] ?? '',
+                'card_theme' => $itemData['card_theme'] ?? $item->card_theme ?? 'teal-card',
                 'sort_order' => $index + 1,
             ]);
             $item->save();

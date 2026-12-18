@@ -33,7 +33,7 @@
                 <input type="hidden" name="countup_id[]" value="{{ $row->id ?? '' }}">
 
                 <div class="form-group">
-                    <label class="required">Value</label>
+                    <label @if (!($countupOptional ?? false)) class="required" @endif>Value</label>
                     <input type="text" name="countup_value[]" value="{{ $row->value ?? '' }}"
                         placeholder="Examples: 93, 20M, 8.5X, 100+"
                         class="form-control {{ $errors->has('countup_value.' . $index) ? 'is-invalid' : '' }}">
@@ -43,7 +43,7 @@
                 </div>
 
                 <div class="form-group mt-2">
-                    <label class="required">Label</label>
+                    <label @if (!($countupOptional ?? false)) class="required" @endif>Label</label>
                     <input type="text" name="countup_label[]" value="{{ $row->label ?? '' }}"
                         placeholder="Projects Completed."
                         class="form-control {{ $errors->has('countup_label.' . $index) ? 'is-invalid' : '' }}">

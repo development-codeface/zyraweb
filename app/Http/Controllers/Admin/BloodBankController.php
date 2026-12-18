@@ -42,7 +42,7 @@ class BloodBankController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title' => 'required|string|max:255',
             'button_text' => 'required|string|max:255',
             'description' => 'required',
@@ -87,7 +87,7 @@ class BloodBankController extends Controller
     public function contentStore(Request $request)
     {
         // dd($request->all());
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'       => 'required|string|max:255',
             'description' => 'required',
             'heading.*'   => 'required|string|max:255',
@@ -148,7 +148,7 @@ class BloodBankController extends Controller
     public function bloodGroupStore(Request $request)
     {
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'blood_group.*' => 'required|string|max:10',
             'status.*'      => 'required|in:0,1,2,3',
         ]);
@@ -164,7 +164,7 @@ class BloodBankController extends Controller
                 if ($blood) {
                     $blood->update([
                         'blood_group' => $group,
-                        'status'      => $request->status[$index],
+                        'status'      => $request->status[$index] ?? null,
                     ]);
                     $savedIds[] = $blood->id;
                 }
@@ -173,7 +173,7 @@ class BloodBankController extends Controller
                 $new = BloodGroup::create([
                     'pages_id'    => $request->pages_id,
                     'blood_group' => $group,
-                    'status'      => $request->status[$index],
+                    'status'      => $request->status[$index] ?? null,
                 ]);
                 $savedIds[] = $new->id;
             }
@@ -189,7 +189,7 @@ class BloodBankController extends Controller
 
     public function companySectionStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'title'       => 'required|string|max:255',
             'description' => 'required',
             'button_text' => 'required|string|max:255',

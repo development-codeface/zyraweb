@@ -259,8 +259,8 @@
                         @foreach ($accreditation->items as $item)
                             <div class="accreditation-card {{ $item->card_theme }}">
                                 <div class="accreditation-icon">
-                                    <img src="{{ asset($item->icon) }}" alt="{{ $item->title }}" width="32" height="32"
-                                        style="object-fit:contain;">
+                                    @if (!empty($item->icon))<img src="{{ asset($item->icon) }}" alt="{{ $item->title }}" width="32" height="32"
+                                        style="object-fit:contain;">@endif
                                 </div>
                                 <h3>{{ $item->title }}</h3>
                                 <p>{{ $item->description }}</p>

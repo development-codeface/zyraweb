@@ -37,7 +37,7 @@ class ServiceController extends Controller
     public function store(Request $request)
     {
 
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'menu' => 'required|array',
             'menu.*' => 'required|exists:menus,id',
             'title.*' => 'required|string|max:255',
@@ -55,7 +55,7 @@ class ServiceController extends Controller
                 'pages_id' => $request->pages_id,
                 'menus_id' => $request->menu[$index],
                 'title' => $title,
-                'description' => $request->description[$index],
+                'description' => $request->description[$index] ?? null,
             ];
 
             if (!empty($id)) {
@@ -109,7 +109,7 @@ class ServiceController extends Controller
     }
     public function menuStore(Request $request)
     {
-        $request->validate([
+        \App\Support\CmsValidation::validate($request, [
             'name'   => 'required|array',
             'name.*' => 'required|string|max:255',
         ]);

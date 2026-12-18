@@ -30,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
+        \App\Support\CmsValidation::boot();
 
         View::composer('*', function ($view) {
             $route = request()->route();

@@ -1,0 +1,1553 @@
+{
+  "banners.store": {
+    "route": "admin.banners.store",
+    "controller": "HomeController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "content.store": {
+    "route": "admin.content.store",
+    "controller": "HomeController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "content_heading": "Test heading",
+      "content_sub_heading": "Test heading",
+      "content_title": "Test heading"
+    },
+    "mainKeys": [
+      "content_heading",
+      "content_sub_heading",
+      "content_title"
+    ]
+  },
+  "section.store": {
+    "route": "admin.section.store",
+    "controller": "HomeController",
+    "method": "sectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_heading": "Test heading",
+      "section_sub_heading": "Test heading",
+      "section_title": "Test heading",
+      "section_sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "section_heading",
+      "section_sub_heading",
+      "section_title",
+      "section_sub_title"
+    ]
+  },
+  "features.store": {
+    "route": "admin.features.store",
+    "controller": "HomeController",
+    "method": "storeFeatureSection",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "feature_title": "Test heading",
+      "feature_sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "feature_title",
+      "feature_sub_title"
+    ]
+  },
+  "team-section.store": {
+    "route": "admin.team-section.store",
+    "controller": "HomeController",
+    "method": "storeTeamSection",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "team_title": "Test heading",
+      "team_sub_title": "Test heading",
+      "team_department_id": {
+        "2": 1
+      },
+      "team_doctor_id": {
+        "2": 1
+      }
+    },
+    "mainKeys": [
+      "team_title",
+      "team_sub_title"
+    ]
+  },
+  "blog.page.banner.store": {
+    "route": "admin.blog.page.banner.store",
+    "controller": "BlogPageController",
+    "method": "store",
+    "slug": "blog",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "blog.page.seo.store": {
+    "route": "admin.blog.page.seo.store",
+    "controller": "BlogPageController",
+    "method": "seoStore",
+    "slug": "blog",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20
+    },
+    "mainKeys": []
+  },
+  "about.banner.store": {
+    "route": "admin.about.banner.store",
+    "controller": "AboutController",
+    "method": "bannerStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "about.blog.store": {
+    "route": "admin.about.blog.store",
+    "controller": "AboutController",
+    "method": "blogStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "heading": "Test heading",
+      "Blog_title": "Test heading",
+      "sub_heading": "Test heading",
+      "sub_heading_two": "Test heading"
+    },
+    "mainKeys": [
+      "heading",
+      "Blog_title",
+      "sub_heading",
+      "sub_heading_two"
+    ]
+  },
+  "about.content.store": {
+    "route": "admin.about.content.store",
+    "controller": "AboutController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "content_heading": "Test heading"
+    },
+    "mainKeys": [
+      "content_heading"
+    ]
+  },
+  "about.feature.store": {
+    "route": "admin.about.feature.store",
+    "controller": "AboutController",
+    "method": "featureStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "feature_title": "Test heading",
+      "feature_sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "feature_title",
+      "feature_sub_title"
+    ]
+  },
+  "about.sub_content.store": {
+    "route": "admin.about.sub_content.store",
+    "controller": "AboutController",
+    "method": "subContentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "content_sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "title",
+      "content_sub_title"
+    ]
+  },
+  "about.mid_content.store": {
+    "route": "admin.about.mid_content.store",
+    "controller": "AboutController",
+    "method": "midContent",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title.2"
+    ]
+  },
+  "about.section.store": {
+    "route": "admin.about.section.store",
+    "controller": "AboutController",
+    "method": "sectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "heading": "Test heading",
+      "title": "Test heading",
+      "section_sub_title": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "heading",
+      "title",
+      "section_sub_title.2"
+    ]
+  },
+  "career.banner.store": {
+    "route": "admin.career.banner.store",
+    "controller": "CareerController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "career.content.store": {
+    "route": "admin.career.content.store",
+    "controller": "CareerController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_subtitle": "Test heading",
+      "section_title": "Test heading",
+      "mid_title": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "section_subtitle",
+      "section_title",
+      "mid_title.2"
+    ]
+  },
+  "pharmacy.banner.store": {
+    "route": "admin.pharmacy.banner.store",
+    "controller": "PharmacyController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "pharmacy.services.store": {
+    "route": "admin.pharmacy.services.store",
+    "controller": "PharmacyController",
+    "method": "servicesStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "services": {
+        "2": {
+          "title": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "title",
+      "services.2.title"
+    ]
+  },
+  "pharmacy.choose.store": {
+    "route": "admin.pharmacy.choose.store",
+    "controller": "PharmacyController",
+    "method": "chooseStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "benefits_title": "Test heading",
+      "locations_title": "Test heading",
+      "locations": {
+        "2": {
+          "title": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "benefits_title",
+      "locations_title",
+      "locations.2.title"
+    ]
+  },
+  "pharmacy.content.store": {
+    "route": "admin.pharmacy.content.store",
+    "controller": "PharmacyController",
+    "method": "pharmacyStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title",
+      "heading.2"
+    ]
+  },
+  "pharmacy.plans.store": {
+    "route": "admin.pharmacy.plans.store",
+    "controller": "PharmacyController",
+    "method": "pharmacyPlanStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "plan_title": {
+        "2": "Test heading"
+      },
+      "plan_sub_title": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "plan_title.2",
+      "plan_sub_title.2"
+    ]
+  },
+  "ambulance.store": {
+    "route": "admin.ambulance.store",
+    "controller": "AmbulanceController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "ambulance.content.store": {
+    "route": "admin.ambulance.content.store",
+    "controller": "AmbulanceController",
+    "method": "storeContent",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      },
+      "feature_heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title",
+      "heading.2",
+      "feature_heading.2"
+    ]
+  },
+  "quality.banner.store": {
+    "route": "admin.quality.banner.store",
+    "controller": "QualityController",
+    "method": "storeBanner",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "banner_title": "Test heading"
+    },
+    "mainKeys": [
+      "banner_title"
+    ]
+  },
+  "quality.about.store": {
+    "route": "admin.quality.about.store",
+    "controller": "QualityController",
+    "method": "storeAbout",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "about_title": "Test heading"
+    },
+    "mainKeys": [
+      "about_title"
+    ]
+  },
+  "quality.mission.store": {
+    "route": "admin.quality.mission.store",
+    "controller": "QualityController",
+    "method": "storeMission",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "mission_title": "Test heading",
+      "mission_titles": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "mission_title",
+      "mission_titles.2"
+    ]
+  },
+  "quality.features.store": {
+    "route": "admin.quality.features.store",
+    "controller": "QualityController",
+    "method": "storeFeatures",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "feature_title": "Test heading",
+      "feature_titles": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "feature_title",
+      "feature_titles.2"
+    ]
+  },
+  "quality.stats.store": {
+    "route": "admin.quality.stats.store",
+    "controller": "QualityController",
+    "method": "storeStats",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "stats_title": "Test heading",
+      "stat_titles": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "stats_title",
+      "stat_titles.2"
+    ]
+  },
+  "quality.faq.store": {
+    "route": "admin.quality.faq.store",
+    "controller": "QualityController",
+    "method": "storeFaq",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "faq_title": "Test heading",
+      "faq_image_title": "Test heading"
+    },
+    "mainKeys": [
+      "faq_title",
+      "faq_image_title"
+    ]
+  },
+  "blood_bank.store": {
+    "route": "admin.blood_bank.store",
+    "controller": "BloodBankController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "blood_bank.content.store": {
+    "route": "admin.blood_bank.content.store",
+    "controller": "BloodBankController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "heading.2"
+    ]
+  },
+  "blood_bank.blood_group.store": {
+    "route": "admin.blood_bank.blood_group.store",
+    "controller": "BloodBankController",
+    "method": "bloodGroupStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20
+    },
+    "mainKeys": []
+  },
+  "blood_bank.company_section.store": {
+    "route": "admin.blood_bank.company_section.store",
+    "controller": "BloodBankController",
+    "method": "companySectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "leadership.banner.store": {
+    "route": "admin.leadership.banner.store",
+    "controller": "LeadershipController",
+    "method": "bannerStore",
+    "slug": "leadership",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "leadership.leaders.store": {
+    "route": "admin.leadership.leaders.store",
+    "controller": "LeadershipController",
+    "method": "leadersStore",
+    "slug": "leadership",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_subtitle": "Test heading",
+      "section_title": "Test heading"
+    },
+    "mainKeys": [
+      "section_subtitle",
+      "section_title"
+    ]
+  },
+  "directors.store": {
+    "route": "admin.directors.store",
+    "controller": "DirectorsController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "directors.blog.store": {
+    "route": "admin.directors.blog.store",
+    "controller": "DirectorsController",
+    "method": "blogStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "heading.2"
+    ]
+  },
+  "directors.plan.store": {
+    "route": "admin.directors.plan.store",
+    "controller": "DirectorsController",
+    "method": "planStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "plan_title": "Test heading",
+      "left_title": "Test heading",
+      "right_title": "Test heading"
+    },
+    "mainKeys": [
+      "plan_title",
+      "left_title",
+      "right_title"
+    ]
+  },
+  "directors.project.store": {
+    "route": "admin.directors.project.store",
+    "controller": "DirectorsController",
+    "method": "projectStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "project_title": "Test heading",
+      "project_sub_title": "Test heading",
+      "project_heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "project_title",
+      "project_sub_title",
+      "project_heading.2"
+    ]
+  },
+  "health_packages.store": {
+    "route": "admin.health_packages.store",
+    "controller": "HealthPackagesController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "health_packages.content.store": {
+    "route": "admin.health_packages.content.store",
+    "controller": "HealthPackagesController",
+    "method": "ContentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "content_title": "Test heading",
+      "sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "content_title",
+      "sub_title"
+    ]
+  },
+  "health_packages.blog.store": {
+    "route": "admin.health_packages.blog.store",
+    "controller": "HealthPackagesController",
+    "method": "blogStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "category_id": {
+        "2": 1
+      },
+      "blog_title": {
+        "2": "Test heading"
+      },
+      "sub_titles": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "blog_title.2",
+      "sub_titles.2"
+    ]
+  },
+  "insurance.store": {
+    "route": "admin.insurance.store",
+    "controller": "InsuranceController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "insurance.content.store": {
+    "route": "admin.insurance.content.store",
+    "controller": "InsuranceController",
+    "method": "ContentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "title",
+      "sub_title"
+    ]
+  },
+  "icu.store": {
+    "route": "admin.icu.store",
+    "controller": "IcuController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "active_tab": "bannerSection",
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "icu.tabs.store": {
+    "route": "admin.icu.tabs.store",
+    "controller": "IcuController",
+    "method": "tabsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "tabs.2.heading"
+    ]
+  },
+  "icu.accreditations.store": {
+    "route": "admin.icu.accreditations.store",
+    "controller": "IcuController",
+    "method": "accreditationsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "items": {
+        "2": {
+          "title": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "title",
+      "items.2.title"
+    ]
+  },
+  "second-opinion.store": {
+    "route": "admin.second-opinion.store",
+    "controller": "SecondOpinionController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "second-opinion.content.store": {
+    "route": "admin.second-opinion.content.store",
+    "controller": "SecondOpinionController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_subtitle": "Test heading",
+      "section_heading": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "section_subtitle",
+      "section_heading",
+      "heading.2"
+    ]
+  },
+  "second-opinion.benefit.store": {
+    "route": "admin.second-opinion.benefit.store",
+    "controller": "SecondOpinionController",
+    "method": "benefitStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "benefit_section_heading": "Test heading",
+      "benefit_heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "benefit_section_heading",
+      "benefit_heading.2"
+    ]
+  },
+  "second-opinion.request-section.store": {
+    "route": "admin.second-opinion.request-section.store",
+    "controller": "SecondOpinionController",
+    "method": "requestSectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "request_subtitle": "Test heading",
+      "request_heading": "Test heading",
+      "request_help_heading": "Test heading"
+    },
+    "mainKeys": [
+      "request_subtitle",
+      "request_heading",
+      "request_help_heading"
+    ]
+  },
+  "Specialities.store": {
+    "route": "admin.Specialities.store",
+    "controller": "SpacialityController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "Specialities.content.store": {
+    "route": "admin.Specialities.content.store",
+    "controller": "SpacialityController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title",
+      "heading.2"
+    ]
+  },
+  "Specialities.product.store": {
+    "route": "admin.Specialities.product.store",
+    "controller": "SpacialityController",
+    "method": "productStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "product_title": "Test heading",
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "product_title",
+      "tabs.2.heading"
+    ]
+  },
+  "Specialities.blog.store": {
+    "route": "admin.Specialities.blog.store",
+    "controller": "SpacialityController",
+    "method": "blogStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "blog_section_title": "Test heading",
+      "selected_blog_ids": {
+        "2": 1
+      }
+    },
+    "mainKeys": [
+      "blog_section_title"
+    ]
+  },
+  "Specialities.feature.store": {
+    "route": "admin.Specialities.feature.store",
+    "controller": "SpacialityController",
+    "method": "featureStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "feature_title": "Test heading",
+      "feature_sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "feature_title",
+      "feature_sub_title"
+    ]
+  },
+  "Specialities.team-section.store": {
+    "route": "admin.Specialities.team-section.store",
+    "controller": "SpacialityController",
+    "method": "teamSectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "team_title": "Test heading",
+      "team_sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "team_title",
+      "team_sub_title"
+    ]
+  },
+  "Specialities.client-section.store": {
+    "route": "admin.Specialities.client-section.store",
+    "controller": "SpacialityController",
+    "method": "clientSectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "department_id": 1,
+      "client_title": "Test heading"
+    },
+    "mainKeys": [
+      "client_title"
+    ]
+  },
+  "service.menu.store": {
+    "route": "admin.service.menu.store",
+    "controller": "ServiceController",
+    "method": "menuStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20
+    },
+    "mainKeys": []
+  },
+  "service.content.store": {
+    "route": "admin.service.content.store",
+    "controller": "ServiceController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "menu": {
+        "2": 1
+      },
+      "title": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title.2"
+    ]
+  },
+  "rehabilitation.banner.store": {
+    "route": "admin.rehabilitation.banner.store",
+    "controller": "RehabController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "rehabilitation.tabs.store": {
+    "route": "admin.rehabilitation.tabs.store",
+    "controller": "RehabController",
+    "method": "tabsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_title": "Test heading",
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "section_title",
+      "tabs.2.heading"
+    ]
+  },
+  "rehabilitation.operation.store": {
+    "route": "admin.rehabilitation.operation.store",
+    "controller": "RehabController",
+    "method": "operationStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "items": {
+        "2": {
+          "title": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "title",
+      "items.2.title"
+    ]
+  },
+  "hospital-ot.banner.store": {
+    "route": "admin.hospital-ot.banner.store",
+    "controller": "OtController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-ot.content.store": {
+    "route": "admin.hospital-ot.content.store",
+    "controller": "OtController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "heading.2"
+    ]
+  },
+  "hospital-ot.countup.store": {
+    "route": "admin.hospital-ot.countup.store",
+    "controller": "OtController",
+    "method": "countupStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20
+    },
+    "mainKeys": []
+  },
+  "hospital-ot.tabs.store": {
+    "route": "admin.hospital-ot.tabs.store",
+    "controller": "OtController",
+    "method": "tabsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_title": "Test heading",
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "section_title",
+      "tabs.2.heading"
+    ]
+  },
+  "hospital-ot.operation.store": {
+    "route": "admin.hospital-ot.operation.store",
+    "controller": "OtController",
+    "method": "operationStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-testing.banner.store": {
+    "route": "admin.hospital-testing.banner.store",
+    "controller": "TestingController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-testing.hero.store": {
+    "route": "admin.hospital-testing.hero.store",
+    "controller": "TestingController",
+    "method": "heroStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-testing.tabs.store": {
+    "route": "admin.hospital-testing.tabs.store",
+    "controller": "TestingController",
+    "method": "tabsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "tabs.2.heading"
+    ]
+  },
+  "hospital-testing.packages.store": {
+    "route": "admin.hospital-testing.packages.store",
+    "controller": "TestingController",
+    "method": "packagesStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_title": "Test heading",
+      "packages": {
+        "2": {
+          "title": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "section_title",
+      "packages.2.title"
+    ]
+  },
+  "hospital-testing.quick-booking.store": {
+    "route": "admin.hospital-testing.quick-booking.store",
+    "controller": "TestingController",
+    "method": "quickBookingStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-testing.content.store": {
+    "route": "admin.hospital-testing.content.store",
+    "controller": "TestingController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "heading.2"
+    ]
+  },
+  "hospital-testing.countup.store": {
+    "route": "admin.hospital-testing.countup.store",
+    "controller": "TestingController",
+    "method": "countupStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20
+    },
+    "mainKeys": []
+  },
+  "medical-turism.banner.store": {
+    "route": "admin.medical-turism.banner.store",
+    "controller": "MedicalTurism",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "medical-turism.tabs.store": {
+    "route": "admin.medical-turism.tabs.store",
+    "controller": "MedicalTurism",
+    "method": "tabsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "tabs.2.heading"
+    ]
+  },
+  "medical-turism.content.store": {
+    "route": "admin.medical-turism.content.store",
+    "controller": "MedicalTurism",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title",
+      "heading.2"
+    ]
+  },
+  "medical-turism.medical.store": {
+    "route": "admin.medical-turism.medical.store",
+    "controller": "MedicalTurism",
+    "method": "medicalStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "medical": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title",
+      "medical.2.heading"
+    ]
+  },
+  "medical-turism.support.store": {
+    "route": "admin.medical-turism.support.store",
+    "controller": "MedicalTurism",
+    "method": "supportStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-international.banner.store": {
+    "route": "admin.hospital-international.banner.store",
+    "controller": "InternationalController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "hospital-international.tabs.store": {
+    "route": "admin.hospital-international.tabs.store",
+    "controller": "InternationalController",
+    "method": "tabsStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "tabs": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "tabs.2.heading"
+    ]
+  },
+  "hospital-international.content.store": {
+    "route": "admin.hospital-international.content.store",
+    "controller": "InternationalController",
+    "method": "contentStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "services_title": "Test heading",
+      "heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "services_title",
+      "heading.2"
+    ]
+  },
+  "hospital-international.section.store": {
+    "route": "admin.hospital-international.section.store",
+    "controller": "InternationalController",
+    "method": "SectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading"
+    },
+    "mainKeys": [
+      "title",
+      "sub_title"
+    ]
+  },
+  "hospital-international.medical.store": {
+    "route": "admin.hospital-international.medical.store",
+    "controller": "InternationalController",
+    "method": "medicalStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "medical": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title",
+      "medical.2.heading"
+    ]
+  },
+  "hospital-international.support.store": {
+    "route": "admin.hospital-international.support.store",
+    "controller": "InternationalController",
+    "method": "supportStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "our-vision.store": {
+    "route": "admin.our-vision.store",
+    "controller": "VisionController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "our-vision.section.store": {
+    "route": "admin.our-vision.section.store",
+    "controller": "VisionController",
+    "method": "SectionStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_headings": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": []
+  },
+  "our-vision.content.store": {
+    "route": "admin.our-vision.content.store",
+    "controller": "VisionController",
+    "method": "contentSection",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading",
+      "sub_title": "Test heading",
+      "content_titles": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "title",
+      "sub_title"
+    ]
+  },
+  "our-vision.project.store": {
+    "route": "admin.our-vision.project.store",
+    "controller": "VisionController",
+    "method": "projectStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "project_title": "Test heading",
+      "project_sub_title": "Test heading",
+      "project_heading": {
+        "2": "Test heading"
+      }
+    },
+    "mainKeys": [
+      "project_title",
+      "project_sub_title",
+      "project_heading.2"
+    ]
+  },
+  "rooms.store": {
+    "route": "admin.rooms.store",
+    "controller": "RoomsController",
+    "method": "store",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "title": "Test heading"
+    },
+    "mainKeys": [
+      "title"
+    ]
+  },
+  "rooms.feature.store": {
+    "route": "admin.rooms.feature.store",
+    "controller": "RoomsController",
+    "method": "roomStore",
+    "slug": "cms-test",
+    "payload": {
+      "pages_id": 20,
+      "about_id": 20,
+      "section_title": "Test heading",
+      "section_sub_title": "Test heading",
+      "rooms": {
+        "2": {
+          "heading": "Test heading"
+        }
+      }
+    },
+    "mainKeys": [
+      "section_title",
+      "section_sub_title",
+      "rooms.2.heading"
+    ]
+  }
+}

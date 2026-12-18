@@ -81,7 +81,7 @@
                                     <div class="amb-cll">
                                         <h3>{{ $contents->ambulance ?? '' }}</h3>
                                     </div>
-                                    <img src="{{ $contents->image }}" alt="" />
+                                    @if (!empty($contents->image))<img src="{{ $contents->image }}" alt="" />@endif
                                 </div>
 
                                 <h3 class='steps-header'>{{ $contents->text ?? '' }}</h3>
